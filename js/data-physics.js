@@ -455,6 +455,8 @@ window.PHYSICS_PROBLEMS = [
       '小さな冷蔵庫マグネットが地球全体の重力に勝てるほど重力は 10³⁶ 倍も弱い。量子補正で超巨大化するはずのヒッグス質量を、一体何が抑え込んでいるのか。',
     formulaLatex:
       'm_H^2 = m_{H,0}^2 + \\Delta m_H^2, \\qquad \\Delta m_H^2 \\sim \\frac{\\lambda}{16\\pi^2} \\Lambda_{\\mathrm{UV}}^2 \\quad \\text{vs.} \\quad m_H \\approx 125\\,\\mathrm{GeV} \\ll M_{\\mathrm{Pl}} \\sim 10^{19}\\,\\mathrm{GeV}',
+    cardFormulaLatex:
+      '\\Delta m_H^2 \\sim \\Lambda_{\\mathrm{UV}}^2 \\quad \\text{vs.} \\quad m_H \\approx 125\\,\\mathrm{GeV} \\ll 10^{19}\\,\\mathrm{GeV}',
     formulaCaption:
       'ヒッグス質量への量子補正は理論のカットオフ Λ_UV の2乗で爆発するのに、実測のヒッグス質量はプランク質量より 17 桁も軽い',
     overview: [
@@ -727,6 +729,8 @@ window.PHYSICS_PROBLEMS = [
       '原子や素粒子を支配する基本法則は「過去と未来を逆再生しても」同じように成り立つ。それなのになぜ、割れた卵は戻らず時間は一方向にしか流れないのか。',
     formulaLatex:
       'S = k_B \\ln \\Omega, \\qquad \\frac{dS}{dt} \\ge 0 \\quad \\text{vs.} \\quad t \\mapsto -t \\text{（微視的法則の時間反転対称性）}',
+    cardFormulaLatex:
+      '\\frac{dS}{dt} \\ge 0 \\quad \\text{vs.} \\quad t \\mapsto -t \\;(\\text{時間反転対称})',
     formulaCaption:
       'エントロピー増大則（時間の非対称性）と、ニュートン・マクスウェル・シュレーディンガー方程式の時間反転対称性の矛盾',
     overview: [

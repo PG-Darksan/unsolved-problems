@@ -209,6 +209,8 @@
         var isRead = state.readIds.has(p.id);
         var isSaved = state.savedIds.has(p.id);
         var firstHard = p.hardPoints && p.hardPoints[0] ? p.hardPoints[0].title : '';
+        var cardYear = (p.yearDisplay || '').split('（')[0];
+        var cardFormula = p.cardFormulaLatex || p.formulaLatex;
 
         return (
           '<article class="problem-card" data-problem-id="' +
@@ -228,7 +230,7 @@
           (p.millennium ? '<span class="millennium-tag">ミレニアム懸賞</span>' : '') +
           '</div>' +
           '<span class="card-year">' +
-          escapeHtml(p.yearDisplay) +
+          escapeHtml(cardYear) +
           '</span>' +
           '</div>' +
           '<h3 class="card-title">' +
@@ -242,7 +244,7 @@
           '</p>' +
           '<div class="card-formula-preview" aria-label="象徴的な数式">' +
           '<span data-latex="' +
-          escapeHtml(p.formulaLatex) +
+          escapeHtml(cardFormula) +
           '" data-display="false"></span>' +
           '</div>' +
           '<div class="card-hard-teaser">' +

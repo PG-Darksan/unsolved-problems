@@ -571,6 +571,8 @@ select {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--accent-brass);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -868,6 +870,7 @@ select {
 
 .card-top-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -888,6 +891,8 @@ select {
   letter-spacing: 0.04em;
   padding: 2px 7px;
   border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .code-badge--math {
@@ -908,6 +913,8 @@ select {
   background: var(--accent-brass-soft);
   color: var(--accent-brass);
   border: 1px solid var(--accent-brass-border);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .card-year {
@@ -915,6 +922,7 @@ select {
   font-size: 0.72rem;
   color: var(--ink-muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .card-title {
@@ -1519,8 +1527,9 @@ select {
 
 .sponsor-domain-note {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: rgba(245, 242, 235, 0.65);
+  font-size: 0.75rem;
+  color: #e6dfd0;
+  letter-spacing: 0.02em;
 }
 
 /* ==========================================================================

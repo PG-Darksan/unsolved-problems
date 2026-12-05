@@ -792,6 +792,8 @@ window.MATH_PROBLEMS = [
       '「方程式の対称性（整数論）」と「波の調和解析（保型形式）」は同じ大陸の裏表なのか——現代数学の「大統一理論」と呼ばれる巨大な予想群。',
     formulaLatex:
       '\\left\\{\\text{ガロア群の表現 } \\rho\\right\\} \\;\\longleftrightarrow\\; \\left\\{\\text{保型表現 } \\pi \\text{（調和解析）}\\right\\}, \\qquad L(s, \\rho) = L(s, \\pi)',
+    cardFormulaLatex:
+      '\\{\\text{ガロア表現 } \\rho\\} \\longleftrightarrow \\{\\text{保型表現 } \\pi\\}, \\; L(s,\\rho)=L(s,\\pi)',
     formulaCaption:
       '数論的なガロア表現と解析的な保型表現が L 関数を通じて1対1に対応するという「ラングランズ対応」',
     overview: [

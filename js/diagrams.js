@@ -439,25 +439,28 @@ window.UnsolvedDiagrams = (function () {
     'quantum-gravity': function () {
       return wrap(
         '<g>' +
-          '<rect x="28" y="34" width="194" height="148" rx="10" fill="' + C.mathSoft + '" stroke="' + C.math + '"/>' +
-          '<text x="125" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="' + C.math + '">量子力学 / 場の量子論</text>' +
-          '<text x="44" y="84" font-size="10.5" fill="' + C.ink + '">• 離散的・確率的</text>' +
-          '<text x="44" y="104" font-size="10.5" fill="' + C.ink + '">• 固定された絶対時間 t</text>' +
-          '<text x="44" y="124" font-size="10.5" fill="' + C.ink + '">• 固定された背景時空</text>' +
-          '<text x="44" y="146" font-size="10" fill="' + C.muted + '">ミクロ世界で12桁一致</text>' +
-          '<rect x="418" y="34" width="194" height="148" rx="10" fill="' + C.physSoft + '" stroke="' + C.phys + '"/>' +
-          '<text x="515" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="' + C.phys + '">一般相対性理論</text>' +
-          '<text x="434" y="84" font-size="10.5" fill="' + C.ink + '">• 滑らか・決定論的</text>' +
-          '<text x="434" y="104" font-size="10.5" fill="' + C.ink + '">• 時間も空間も動的に湾曲</text>' +
-          '<text x="434" y="124" font-size="10.5" fill="' + C.ink + '">• 背景独立（舞台自体が場）</text>' +
-          '<text x="434" y="146" font-size="10" fill="' + C.muted + '">宇宙・重力波で完全一致</text>' +
-          '<polygon points="320,52 384,108 320,164 256,108" fill="' + C.brassSoft + '" stroke="' + C.brass + '" stroke-width="1.8"/>' +
-          '<text x="320" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + C.ink + '">正面衝突領域</text>' +
-          '<text x="320" y="117" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="' + C.phys + '">10⁻³⁵ m / 10¹⁹ GeV</text>' +
-          '<text x="320" y="135" text-anchor="middle" font-size="9.5" fill="' + C.muted + '">繰り込み不能・時間消失</text>' +
-          '<rect x="52" y="206" width="536" height="44" rx="8" fill="' + C.bg + '" stroke="' + C.rule + '"/>' +
-          '<text x="320" y="225" text-anchor="middle" font-size="10.8" font-weight="600" fill="' + C.ink + '">有力候補：超弦理論（10次元弦・ホログラフィー） vs. ループ量子重力（離散スピンネットワーク）</text>' +
-          '<text x="320" y="242" text-anchor="middle" font-size="10" fill="' + C.muted + '">LHC 加速器エネルギーの 10¹⁵ 倍先にあるため直接実験で決着をつけられない</text>' +
+          '<rect x="16" y="34" width="188" height="148" rx="10" fill="' + C.mathSoft + '" stroke="' + C.math + '"/>' +
+          '<text x="110" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + C.math + '">量子力学 / 場の量子論</text>' +
+          '<text x="30" y="84" font-size="10.2" fill="' + C.ink + '">• 離散的・確率的</text>' +
+          '<text x="30" y="104" font-size="10.2" fill="' + C.ink + '">• 固定された絶対時間 t</text>' +
+          '<text x="30" y="124" font-size="10.2" fill="' + C.ink + '">• 固定された背景時空</text>' +
+          '<text x="30" y="148" font-size="9.8" fill="' + C.muted + '">ミクロ世界で12桁一致</text>' +
+          '<rect x="436" y="34" width="188" height="148" rx="10" fill="' + C.physSoft + '" stroke="' + C.phys + '"/>' +
+          '<text x="530" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + C.phys + '">一般相対性理論</text>' +
+          '<text x="450" y="84" font-size="10.2" fill="' + C.ink + '">• 滑らか・決定論的</text>' +
+          '<text x="450" y="104" font-size="10.2" fill="' + C.ink + '">• 時間も空間も動的湾曲</text>' +
+          '<text x="450" y="124" font-size="10.2" fill="' + C.ink + '">• 背景独立（舞台が場）</text>' +
+          '<text x="450" y="148" font-size="9.8" fill="' + C.muted + '">宇宙・重力波で完全一致</text>' +
+          '<line x1="204" y1="108" x2="226" y2="108" stroke="' + C.math + '" stroke-width="2"/>' +
+          '<line x1="414" y1="108" x2="436" y2="108" stroke="' + C.phys + '" stroke-width="2"/>' +
+          '<rect x="226" y="56" width="188" height="104" rx="12" fill="' + C.brassSoft + '" stroke="' + C.brass + '" stroke-width="1.8"/>' +
+          '<text x="320" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + C.ink + '">正面衝突領域</text>' +
+          '<text x="320" y="108" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" font-weight="600" fill="' + C.phys + '">10⁻³⁵ m / 10¹⁹ GeV</text>' +
+          '<text x="320" y="130" text-anchor="middle" font-size="10" fill="' + C.ink + '">繰り込み不能・時間消失</text>' +
+          '<text x="320" y="147" text-anchor="middle" font-size="9.5" fill="' + C.muted + '">（プランクスケール）</text>' +
+          '<rect x="44" y="204" width="552" height="46" rx="8" fill="' + C.bg + '" stroke="' + C.rule + '"/>' +
+          '<text x="320" y="224" text-anchor="middle" font-size="10.6" font-weight="600" fill="' + C.ink + '">有力候補：超弦理論（10次元弦・ホログラフィー） vs. ループ量子重力（離散スピンネットワーク）</text>' +
+          '<text x="320" y="241" text-anchor="middle" font-size="9.8" fill="' + C.muted + '">LHC 加速器エネルギーの 10¹⁵ 倍先にあるため直接実験で決着をつけられない</text>' +
           '</g>',
         '一般相対性理論と量子力学の前提の衝突と、プランクスケールにおける検証の絶壁'
       );

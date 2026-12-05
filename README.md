@@ -25,8 +25,7 @@
 
 ```text
 .
-├── .github/workflows/deploy.yml   # GitHub Pages 自動デプロイ
-├── .nojekyll
+├── .nojekyll                      # GitHub Pages (main ブランチ直配信・Jekyll無効化)
 ├── assets/
 │   ├── hero-art.webp / .jpg       # ヒーロー用学術銅版画風カバーアート
 │   └── hisator-logo.webp          # HisatorNotebook 公式アイコン
