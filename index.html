@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未解決の境界 — 数学と物理学の24大未解決問題と「なぜ難しいのか」徹底解説</title>
+  <meta
+    name="description"
+    content="リーマン予想・P≠NP問題・ナビエ–ストークス方程式などの数学難問から、量子重力・ダークマター・ダークエネルギー・量子測定問題・乱流まで、現代数学と物理学の24大未解決問題と「いったいどこが難しいのか」の本質を図解・数式・体験ラボで徹底解説するアーカイブサイト。"
+  />
+  <link rel="canonical" href="https://pg-darksan.github.io/unsolved-problems/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="未解決の境界 — The Unsolved Frontier" />
+  <meta property="og:title" content="未解決の境界 — 数学と物理学の24大未解決問題と「なぜ難しいのか」徹底解説" />
+  <meta
+    property="og:description"
+    content="ミレニアム懸賞問題を含む数学12問・物理学12問の本質と、人類の知性を阻む「どこが難しいのか」の具体的な壁を図解と数式で読み解くアーカイブ。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/unsolved-problems/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/unsolved-problems/assets/hero-art.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Theme Pre-init (prevent flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('unsolved_frontier_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for publication-grade mathematical typesetting -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+    onload="window.dispatchEvent(new Event('katex-ready'))"
+  ></script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "未解決の境界 — 数学と物理学の難問アーカイブ",
+      "alternateName": "The Unsolved Frontier",
+      "url": "https://pg-darksan.github.io/unsolved-problems/",
+      "inLanguage": "ja",
+      "description": "未解決の数学・物理学の24大難問について、問題の本質と「なぜ解けないのか（どこが難しいのか）」を深く解説するWebアーカイブ。"
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- ======================================================================
+       Site Header
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" id="brand-home-link">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">未解決の境界</span>
+          <span class="brand-subtitle">The Unsolved Frontier</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="主要セクション">
+        <a href="#catalog">24大難問一覧</a>
+        <a href="#walls-map">5つの壁</a>
+        <a href="#interactive-labs">難しさ体感ラボ</a>
+        <a href="#visitor-counter-section">来客数</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="read-progress-pill" title="詳細解説を読んだ問題の数">
+          <span>読了</span>
+          <strong id="header-read-count">0 / 24</strong>
+        </div>
+
+        <a
+          class="header-pr-link"
+          id="header-hisator-ad"
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          title="PR：HisatorNotebook 公式サイト（思考整理・マインドマップ・AIノートアプリ）"
+        >
+          <img
+            class="header-pr-logo"
+            src="./assets/hisator-logo.webp"
+            width="20"
+            height="20"
+            alt="HisatorNotebook"
+            decoding="async"
+          />
+          <span class="header-pr-name">HisatorNotebook</span>
+          <span class="pr-tag">PR</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="ライトテーマとダークテーマを切り替える"
+          title="テーマ切替（書斎 / 黒板）"
+        >
+          <span id="theme-toggle-label">黒板</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         Hero Section
+         ==================================================================== -->
+    <section class="hero-section" id="top" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">Archive of Open Problems · Math &amp; Physics</div>
+          <h1 class="hero-title" id="hero-heading">
+            まだ誰も解いていない<br />
+            数学と物理の「壁」を覗く
+          </h1>
+          <p class="hero-lead">
+            リーマン予想や P ≠ NP 問題から、量子重力理論・ダークエネルギー・乱流まで。
+            単なる問題の紹介にとどまらず、<strong>「いったいどこが本質的に難しいのか」</strong>という
+            構造的なボトルネックを、24大難問それぞれ3つの壁・数式・オリジナル図解で深く読み解くデジタル書庫です。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#catalog" id="hero-explore-btn">
+              24の未解決問題を見る
+            </a>
+            <button type="button" class="btn btn-secondary" id="random-problem-btn">
+              ランダムに1問開く
+            </button>
+            <a class="btn btn-ghost" href="#interactive-labs">
+              難しさを体験する ↓
+            </a>
+          </div>
+
+          <div class="hero-meta-strip" aria-label="アーカイブ概要と来客数">
+            <div class="meta-stat">
+              <span class="meta-stat-value">12問</span>
+              <span class="meta-stat-label">数学（ミレニアム6問網羅）</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-stat-value">12問</span>
+              <span class="meta-stat-label">物理学（素粒子〜宇宙・乱流）</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-stat-value">72項目</span>
+              <span class="meta-stat-label">「どこが難しいか」詳細解剖</span>
+            </div>
+            <div class="meta-stat meta-stat--counter" title="このアーカイブを訪れた累計来客数">
+              <span class="meta-stat-value" data-visitor-total>—</span>
+              <span class="meta-stat-label">累計来客数（人）</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-art-frame">
+            <picture>
+              <source srcset="./assets/hero-art.webp" type="image/webp" />
+              <img
+                class="hero-art-img"
+                src="./assets/hero-art.jpg"
+                width="1400"
+                height="788"
+                alt="リーマン面・曲がった時空の測地線・天体軌道を描いた学術銅版画風イラストレーション"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption class="hero-figcaption">
+            <span>Fig. 00 — 多層リーマン面・時空測地線・軌道力学の象徴図版</span>
+            <code>VOL. I · 24 PROBLEMS</code>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Catalog Section (24 Problems)
+         ==================================================================== -->
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 · Open Problems Catalog</span>
+            <h2 class="section-title" id="catalog-heading">数学・物理学 24大未解決問題カタログ</h2>
+            <p class="section-desc">
+              各カードをクリックすると、問題の本質・図解・<strong>「どこが難しいのか（3つの壁）」</strong>・これまでの挑戦と影響の全文解説が開きます。
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-panel" role="region" aria-label="問題の絞り込みと検索">
+          <div class="controls-top-row">
+            <div class="field-tabs" id="field-tabs" role="tablist" aria-label="分野で絞り込み">
+              <button type="button" class="tab-btn is-active" data-field="all" role="tab" aria-selected="true" id="tab-all">
+                <span>すべて</span>
+                <span class="tab-count" id="count-all">24</span>
+              </button>
+              <button type="button" class="tab-btn" data-field="math" role="tab" aria-selected="false" id="tab-math">
+                <span>数学</span>
+                <span class="tab-count" id="count-math">12</span>
+              </button>
+              <button type="button" class="tab-btn" data-field="physics" role="tab" aria-selected="false" id="tab-physics">
+                <span>物理学</span>
+                <span class="tab-count" id="count-physics">12</span>
+              </button>
+              <button type="button" class="tab-btn" data-field="millennium" role="tab" aria-selected="false" id="tab-millennium">
+                <span>ミレニアム懸賞</span>
+                <span class="tab-count" id="count-millennium">6</span>
+              </button>
+              <button type="button" class="tab-btn" data-field="saved" role="tab" aria-selected="false" id="tab-saved">
+                <span>保存済み</span>
+                <span class="tab-count" id="count-saved">0</span>
+              </button>
+            </div>
+
+            <div class="search-sort-group">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+                <label class="sr-only" for="problem-search-input">キーワードで未解決問題を検索</label>
+                <input
+                  type="search"
+                  id="problem-search-input"
+                  class="search-input"
+                  placeholder="問題名・数式用語・難しさの理由を検索…"
+                  autocomplete="off"
+                />
+                <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="検索語をクリア" hidden>
+                  &times;
+                </button>
+              </div>
+
+              <label class="sr-only" for="problem-sort-select">並び順</label>
+              <select id="problem-sort-select" class="sort-select">
+                <option value="default">標準順（数学 → 物理）</option>
+                <option value="oldest">提唱年が古い順</option>
+                <option value="newest">提唱年が新しい順</option>
+                <option value="unread">未読を優先</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="wall-filter-row" id="wall-filter-row" role="group" aria-label="難しさの壁の種類で絞り込み">
+            <span class="wall-filter-label">難しさの壁で絞る：</span>
+            <button type="button" class="wall-chip is-active" data-wall="all">すべて</button>
+            <button type="button" class="wall-chip" data-wall="machinery">道具の未発達</button>
+            <button type="button" class="wall-chip" data-wall="clash">理論どうしの断絶</button>
+            <button type="button" class="wall-chip" data-wall="nonlinear">非線形・強結合</button>
+            <button type="button" class="wall-chip" data-wall="barrier">観測・計算の壁</button>
+            <button type="button" class="wall-chip" data-wall="infinite">無限と極限の壁</button>
+          </div>
+        </div>
+
+        <div class="catalog-status-bar">
+          <div id="catalog-result-status" aria-live="polite">
+            全 <strong>24</strong> 問を表示中
+          </div>
+          <button type="button" class="text-reset-btn" id="reset-all-filters-btn" hidden>
+            絞り込みをすべてリセット
+          </button>
+        </div>
+
+        <div class="problems-grid" id="problems-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Sponsored Ad Banner — HisatorNotebook (https://hisator-notebook.com/)
+         ==================================================================== -->
+    <section class="sponsor-section" id="sponsor-hisator" aria-label="広告：HisatorNotebook のご案内">
+      <div class="container">
+        <aside class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.webp"
+              width="68"
+              height="68"
+              alt="HisatorNotebook アプリアイコン"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div>
+            <div class="sponsor-eyebrow">
+              <span class="sponsor-pill">PR · 広告</span>
+              <span>Windows / Android オールインワン AI ワークスペース</span>
+            </div>
+            <h2 class="sponsor-title">
+              難問の思考整理や論文・数式メモを、HisatorNotebook でひとつの空間に
+            </h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、マインドマップ・自由ノート・PDFへの直接書き込み・動画学習・
+              ChatGPT / Gemini / Claude 連携を1つに統合した学習・研究向けノートアプリ。
+              複雑な数学や物理の概念をツリー図で構造化しながら、4画面分割で資料と並べて思考を深められます。
+            </p>
+            <div class="sponsor-features">
+              <span class="sponsor-feat-tag">マインドマップ ＆ 全体ミニマップ</span>
+              <span class="sponsor-feat-tag">PDF直接書き込み ＆ Markdown</span>
+              <span class="sponsor-feat-tag">2分割 / 4画面分割ワークスペース</span>
+              <span class="sponsor-feat-tag">3大AI ＆ AI CLI 連携</span>
+            </div>
+          </div>
+
+          <div class="sponsor-cta-col">
+            <a
+              class="sponsor-cta-btn"
+              id="banner-hisator-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook を見る ↗
+            </a>
+            <span class="sponsor-domain-note">hisator-notebook.com</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Five Walls Taxonomy Map ("なぜ未解決なのか" の共通構造)
+         ==================================================================== -->
+    <section class="walls-section" id="walls-map" aria-labelledby="walls-heading">
+      <div class="container">
+        <span class="section-kicker">02 · Anatomy of Difficulty</span>
+        <h2 class="section-title" id="walls-heading">なぜ人類はこれらの問題を解けないのか —「5つの壁」の地図</h2>
+        <p class="section-desc">
+          数学と物理学の未解決問題は一見バラバラに見えますが、「どこで手が止まるのか」を解剖すると、
+          知性の前に立ちはだかる5つの共通構造へと整理できます。
+        </p>
+
+        <div class="walls-grid" id="walls-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Interactive Labs ("難しさ" を手で動かして体感する2つの実験室)
+         ==================================================================== -->
+    <section class="labs-section" id="interactive-labs" aria-labelledby="labs-heading">
+      <div class="container">
+        <span class="section-kicker">03 · Hands-on Difficulty Labs</span>
+        <h2 class="section-title" id="labs-heading">「難しさ」を体感する 2つのミニ実験室</h2>
+        <p class="section-desc">
+          単純なルールが生む予測不能なカオス（数学）と、人類の実験能力を何桁も突き放すエネルギースケールの壁（物理）を、実際に動かして確かめてみてください。
+        </p>
+
+        <div class="labs-grid">
+          <!-- Lab 1: Collatz Trajectory Explorer -->
+          <article class="lab-card" aria-labelledby="lab-collatz-title">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag lab-tag--math">Math Lab · M-07</span>
+                <h3 class="lab-title" id="lab-collatz-title">コラッツ予想 軌道エクスプローラー</h3>
+                <p class="lab-desc">
+                  偶数なら ÷2、奇数なら ×3+1。たったこれだけの操作が、初期値を少し変えるだけでどれほど予測不能に暴れるかを可視化します。
+                </p>
+              </div>
+            </div>
+
+            <form class="collatz-controls" id="collatz-form">
+              <label class="sr-only" for="collatz-input">初期値（正の整数）</label>
+              <input
+                type="number"
+                id="collatz-input"
+                class="collatz-input"
+                min="1"
+                max="1000000000000"
+                value="27"
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="collatz-run-btn" style="padding: 8px 16px;">
+                軌道を計算
+              </button>
+              <div class="preset-chips" aria-label="特徴的な初期値プリセット">
+                <button type="button" class="preset-btn" data-collatz-preset="27">27</button>
+                <button type="button" class="preset-btn" data-collatz-preset="97">97</button>
+                <button type="button" class="preset-btn" data-collatz-preset="871">871</button>
+                <button type="button" class="preset-btn" data-collatz-preset="6171">6,171</button>
+                <button type="button" class="preset-btn" data-collatz-preset="77031">77,031</button>
+              </div>
+            </form>
+
+            <div class="lab-stats-row">
+              <div class="lab-stat-box">
+                <span class="lab-stat-label">1に届く手数</span>
+                <span class="lab-stat-num" id="collatz-steps">—</span>
+              </div>
+              <div class="lab-stat-box">
+                <span class="lab-stat-label">最高到達値</span>
+                <span class="lab-stat-num" id="collatz-peak">—</span>
+              </div>
+              <div class="lab-stat-box">
+                <span class="lab-stat-label">初期値からの倍率</span>
+                <span class="lab-stat-num" id="collatz-ratio">—</span>
+              </div>
+            </div>
+
+            <div class="collatz-chart-wrap">
+              <svg class="collatz-svg" id="collatz-svg" viewBox="0 0 520 196" role="img" aria-label="コラッツ予想の軌道グラフ"></svg>
+              <div class="collatz-seq-preview" id="collatz-seq-preview"></div>
+            </div>
+          </article>
+
+          <!-- Lab 2: Physics Energy Scale Gap Explorer -->
+          <article class="lab-card" aria-labelledby="lab-scale-title">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag lab-tag--physics">Physics Lab · P-01 / P-03 / P-07</span>
+                <h3 class="lab-title" id="lab-scale-title">物理エネルギースケール＆観測の断絶バー</h3>
+                <p class="lab-desc">
+                  スライダーを右へ動かし、人類最大の加速器 LHC と、量子重力・大統一理論が潜む「プランクスケール」の圧倒的な桁違いを体感してください。
+                </p>
+              </div>
+            </div>
+
+            <div class="scale-slider-wrap">
+              <label class="sr-only" for="scale-range-input">対数エネルギースケール（10の何乗 eV か）</label>
+              <input
+                type="range"
+                id="scale-range-input"
+                class="scale-range"
+                min="-3"
+                max="28"
+                step="1"
+                value="13"
+              />
+              <div class="scale-ticks" aria-hidden="true">
+                <span>10⁻³ eV (CMB)</span>
+                <span>10⁰ eV (光)</span>
+                <span>10¹¹ eV (ヒッグス)</span>
+                <span>10¹³ eV (LHC)</span>
+                <span>10²⁸ eV (プランク)</span>
+              </div>
+            </div>
+
+            <div class="scale-presets" aria-label="代表的なエネルギースケール">
+              <button type="button" class="preset-btn" data-scale-exp="-3">宇宙背景放射</button>
+              <button type="button" class="preset-btn" data-scale-exp="0">可視光</button>
+              <button type="button" class="preset-btn" data-scale-exp="9">陽子質量</button>
+              <button type="button" class="preset-btn" data-scale-exp="11">ヒッグス(125 GeV)</button>
+              <button type="button" class="preset-btn" data-scale-exp="13">LHC限界(13.6 TeV)</button>
+              <button type="button" class="preset-btn" data-scale-exp="25">大統一(GUT)</button>
+              <button type="button" class="preset-btn" data-scale-exp="28">プランク尺度</button>
+            </div>
+
+            <div class="scale-readout" aria-live="polite">
+              <div class="scale-readout-head">
+                <span class="scale-landmark-name" id="scale-landmark-name">—</span>
+                <span class="scale-energy-badge" id="scale-energy-badge">—</span>
+              </div>
+              <p class="scale-readout-desc" id="scale-readout-desc"></p>
+              <div class="scale-gap-meter" id="scale-gap-meter"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Site Footer + Visitor Counter Panel
+       ====================================================================== -->
+  <footer class="site-footer" id="visitor-counter-section">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <h2 class="footer-brand-title">未解決の境界 — The Unsolved Frontier</h2>
+          <p class="footer-note">
+            現代の数学と物理学に残された24の重要未解決問題について、問題の定式化だけでなく「なぜ既存手法が通用しないのか」「どこに本質的な障壁があるのか」を丁寧に整理した静的解説アーカイブです。
+          </p>
+          <div class="footer-links">
+            <a href="#catalog">24大難問カタログ</a>
+            <a href="#walls-map">5つの壁マップ</a>
+            <a href="#interactive-labs">体験ラボ</a>
+            <a
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook（PR）↗
+            </a>
+            <a
+              href="https://github.com/PG-Darksan/unsolved-problems"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub リポジトリ ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Visitor Counter Archive Panel -->
+        <section class="visitor-panel" aria-labelledby="visitor-counter-heading">
+          <div class="visitor-panel-head">
+            <h3 class="visitor-panel-title" id="visitor-counter-heading">来客数カウンター（来館記録）</h3>
+            <span class="visitor-status-badge" data-visitor-status>集計中…</span>
+          </div>
+
+          <div class="visitor-metrics">
+            <div class="visitor-metric-box visitor-metric-box--primary">
+              <span class="visitor-metric-label">累計来客数</span>
+              <span class="visitor-metric-num" id="footer-visitor-total" data-visitor-total>—</span>
+              <span class="visitor-metric-unit">名</span>
+            </div>
+            <div class="visitor-metric-box">
+              <span class="visitor-metric-label">本日の来客数 (JST)</span>
+              <span class="visitor-metric-num" id="footer-visitor-today" data-visitor-today>—</span>
+              <span class="visitor-metric-unit">名</span>
+            </div>
+            <div class="visitor-metric-box">
+              <span class="visitor-metric-label">あなたの来訪回数</span>
+              <span class="visitor-metric-num" id="footer-visitor-self" data-visitor-self>1</span>
+              <span class="visitor-metric-unit">回</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Unsolved Frontier · Hosted on GitHub Pages</span>
+        <span>
+          ※ 本サイトには制作者関連アプリ
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook</a>
+          の広告（PR）が含まれます。
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Detail Reader Modal (Monograph View)
+       ====================================================================== -->
+  <div
+    class="modal-overlay"
+    id="problem-reader-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reader-title"
+    hidden
+  >
+    <article class="reader-sheet">
+      <header class="reader-topbar">
+        <div class="reader-topbar-left" id="reader-topbar-badges"></div>
+        <div class="reader-topbar-actions">
+          <button type="button" class="icon-btn" id="reader-bookmark-btn" aria-pressed="false" title="この問題を保存">
+            ☆ 保存
+          </button>
+          <button type="button" class="icon-btn" id="reader-share-btn" title="この問題への直接リンクをコピー">
+            リンク共有
+          </button>
+          <button type="button" class="reader-close-btn" id="reader-close-btn" aria-label="解説を閉じる">
+            &times;
+          </button>
+        </div>
+      </header>
+
+      <div class="reader-body" id="reader-body"></div>
+
+      <nav class="reader-footer-nav" id="reader-footer-nav" aria-label="前後の問題へ移動"></nav>
+    </article>
+  </div>
+
+  <!-- Scripts (no build required) -->
+  <script src="./js/data-math.js"></script>
+  <script src="./js/data-physics.js"></script>
+  <script src="./js/diagrams.js"></script>
+  <script src="./js/counter.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
