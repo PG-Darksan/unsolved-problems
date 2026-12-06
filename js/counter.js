@@ -170,11 +170,11 @@ window.VISITOR_COUNTER_CONFIG = {
       if (mode === 'live') {
         el.textContent = 'リアルタイム集計中';
         el.dataset.state = 'live';
-        el.title = '全訪問者の累計・本日の来客数をリアルタイム集計しています（同一セッション内の再読み込み重複は除外）';
+        el.title = '全訪問者の累計・本日の来客数をリアルタイム集計（同一セッション内の再読み込みは除外）';
       } else {
         el.textContent = 'ローカル記録モード';
         el.dataset.state = 'fallback';
-        el.title = 'カウンターAPIに接続できない環境のため、このブラウザ内の記録を表示しています';
+        el.title = 'カウンターAPIに接続できないため、このブラウザ内の記録を表示';
       }
     });
   }
