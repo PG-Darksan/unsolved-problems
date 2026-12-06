@@ -519,16 +519,7 @@
         ? '<section class="reader-block"><h3 class="reader-block-title"><span class="reader-block-num">V.</span>関連する未解決問題</h3><div class="related-chips">' +
           relatedHtml +
           '</div></section>'
-        : '') +
-      '<aside class="reader-pr-strip" aria-label="PR：HisatorNotebook">' +
-      '<div class="reader-pr-left">' +
-      '<img class="reader-pr-logo" src="./assets/hisator-logo.webp" width="36" height="36" alt="HisatorNotebook" decoding="async" />' +
-      '<div class="reader-pr-text">' +
-      '<span class="pr-tag">PR · 広告</span> <strong>HisatorNotebook</strong> — この難問の関連論文・PDF・数式メモをマインドマップと4画面分割で体系整理（Windows / Android）' +
-      '</div>' +
-      '</div>' +
-      '<a class="reader-pr-cta" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">公式サイトへ ↗</a>' +
-      '</aside>';
+        : '');
 
     renderLatexInto(readerBodyEl);
     readerBodyEl.scrollTop = 0;
