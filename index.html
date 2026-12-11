@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>未解決の境界 — 数学と物理学の24の未解決問題と難所</title>
-  <meta name="description" content="リーマン予想・P≠NP・ナビエ–ストークス方程式などの数学12問と、量子重力・ダークマター・ハッブルテンション・乱流などの物理学12問について、どこで手が止まるのかを図解・数式・体験ラボで解説">
+  <meta name="description" content="リーマン予想・P≠NP・ナビエ–ストークス方程式などの数学12問と、量子重力・ダークマター・ハッブルテンション・乱流などの物理学12問について、どこで手が止まるのかを全32本のオリジナル解説動画・図解・数式・体験ラボで解説">
   <link rel="canonical" href="https://pg-darksan.github.io/unsolved-problems/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="未解決の境界">
   <meta property="og:title" content="未解決の境界 — 数学と物理学の24の未解決問題と難所">
-  <meta property="og:description" content="ミレニアム懸賞問題を含む数学12問・物理学12問の本質と、どこが難しいのかという壁を図解と数式で読み解く">
+  <meta property="og:description" content="ミレニアム懸賞問題を含む数学12問・物理学12問の本質と、どこが難しいのかという壁を全32本のオリジナル解説動画・図解・数式で読み解く">
   <meta property="og:url" content="https://pg-darksan.github.io/unsolved-problems/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://pg-darksan.github.io/unsolved-problems/assets/hero-art.jpg">
@@ -24,7 +24,7 @@
     "alternateName": "The Unsolved Frontier",
     "url": "https://pg-darksan.github.io/unsolved-problems/",
     "inLanguage": "ja",
-    "description": "数学と物理学の24の未解決問題について、問題の本質と、なぜ解けないのか（どこが難しいのか）を図解と数式で解説するアーカイブ"
+    "description": "数学と物理学の24の未解決問題について、問題の本質と、なぜ解けないのか（どこが難しいのか）を全32本のオリジナル解説動画・図解・数式で解説するアーカイブ"
   }
   </script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -82,9 +82,10 @@
       </a>
 
       <nav class="header-nav" aria-label="主要セクション">
-        <a href="#catalog">24大難問一覧</a>
+        <a href="#catalog">24大難問</a>
+        <a href="#video-theater">解説動画 (32)</a>
         <a href="#walls-map">5つの壁</a>
-        <a href="#interactive-labs">難しさ体感ラボ</a>
+        <a href="#interactive-labs">体感ラボ</a>
         <a href="#visitor-counter-section">来客数</a>
       </nav>
 
@@ -122,29 +123,32 @@
           <p class="hero-lead">
             リーマン予想や P ≠ NP 問題から、量子重力理論・ダークエネルギー・乱流まで。
             問題の紹介にとどまらず、<strong>「どこが本質的に難しいのか」</strong>という
-            構造的なボトルネックを、24大難問それぞれ3つの壁・数式・オリジナル図解で読み解くデジタル書庫
+            構造的なボトルネックを、24大難問それぞれ3つの壁・数式・図解・<strong>全32本のオリジナル解説動画</strong>で読み解くデジタル書庫
           </p>
 
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="#catalog" id="hero-explore-btn">
               24の未解決問題を見る
             </a>
+            <button type="button" class="btn btn-video" id="hero-watch-overview-btn" data-play-video="overview-frontier">
+              ▶ ダイジェスト動画を見る
+            </button>
             <button type="button" class="btn btn-secondary" id="random-problem-btn">
               ランダムに1問開く
             </button>
-            <a class="btn btn-ghost" href="#interactive-labs">
-              難しさを体験する ↓
+            <a class="btn btn-ghost" href="#video-theater">
+              動画シアター (32本) ↓
             </a>
           </div>
 
           <div class="hero-meta-strip" aria-label="アーカイブ概要と来客数">
             <div class="meta-stat">
-              <span class="meta-stat-value">12問</span>
-              <span class="meta-stat-label">数学（ミレニアム6問網羅）</span>
+              <span class="meta-stat-value">24問</span>
+              <span class="meta-stat-label">数学12・物理12（ミレニアム6）</span>
             </div>
             <div class="meta-stat">
-              <span class="meta-stat-value">12問</span>
-              <span class="meta-stat-label">物理学（素粒子〜宇宙・乱流）</span>
+              <span class="meta-stat-value">32本</span>
+              <span class="meta-stat-label">オリジナル解説動画（全問収録）</span>
             </div>
             <div class="meta-stat">
               <span class="meta-stat-value">72項目</span>
@@ -170,10 +174,20 @@
                 fetchpriority="high"
               />
             </picture>
+            <button
+              type="button"
+              class="hero-play-badge"
+              id="hero-figure-play-btn"
+              data-play-video="overview-frontier"
+              aria-label="未解決の境界 ダイジェスト解説動画を再生する"
+            >
+              <span class="hero-play-icon" aria-hidden="true">▶</span>
+              <span>紹介動画を見る（0:22）</span>
+            </button>
           </div>
           <figcaption class="hero-figcaption">
             <span>Fig. 00 — 多層リーマン面・時空測地線・軌道力学の象徴図版</span>
-            <code>VOL. I · 24 PROBLEMS</code>
+            <code>VOL. I · 24 PROBLEMS · 32 VIDEOS</code>
           </figcaption>
         </figure>
       </div>
@@ -273,14 +287,117 @@
     </section>
 
     <!-- ====================================================================
+         Video Archive Theater (全32本のオリジナル解説動画シアター)
+         ==================================================================== -->
+    <section class="theater-section" id="video-theater" aria-labelledby="theater-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 · Video Archive Theater</span>
+            <h2 class="section-title" id="theater-heading">オリジナル解説動画シアター（全32本）</h2>
+            <p class="section-desc">
+              24大未解決問題すべてと「5つの壁」・2つの体験ラボ・総合ダイジェストを、動く数理・物理アニメーション動画で解説（各動画の末尾に HisatorNotebook のPRを収録）
+            </p>
+          </div>
+        </div>
+
+        <div class="theater-tabs" id="theater-tabs" role="tablist" aria-label="動画カテゴリで絞り込み">
+          <button type="button" class="tab-btn is-active" data-vcat="all" role="tab" aria-selected="true">
+            <span>すべて</span>
+            <span class="tab-count">32</span>
+          </button>
+          <button type="button" class="tab-btn" data-vcat="math" role="tab" aria-selected="false">
+            <span>数学</span>
+            <span class="tab-count">12</span>
+          </button>
+          <button type="button" class="tab-btn" data-vcat="physics" role="tab" aria-selected="false">
+            <span>物理学</span>
+            <span class="tab-count">12</span>
+          </button>
+          <button type="button" class="tab-btn" data-vcat="wall" role="tab" aria-selected="false">
+            <span>5つの壁</span>
+            <span class="tab-count">5</span>
+          </button>
+          <button type="button" class="tab-btn" data-vcat="special" role="tab" aria-selected="false">
+            <span>総合・ラボ</span>
+            <span class="tab-count">3</span>
+          </button>
+        </div>
+
+        <div class="theater-layout">
+          <div class="theater-stage">
+            <div class="video-frame-shell" id="theater-video-shell">
+              <video
+                id="theater-video"
+                class="editorial-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster="./assets/videos/posters/overview-frontier.webp"
+                src="./assets/videos/overview-frontier.mp4"
+              ></video>
+              <div class="video-end-overlay" id="theater-end-overlay" hidden>
+                <div class="video-end-card">
+                  <div class="video-end-brand">
+                    <img class="video-end-icon" src="./assets/hisator-logo.webp" width="52" height="52" alt="HisatorNotebook アプリアイコン" decoding="async" />
+                    <div class="video-end-copy">
+                      <span class="video-end-pill">PR · 広告</span>
+                      <strong class="video-end-title">HisatorNotebook</strong>
+                      <span class="video-end-desc">マインドマップ・ノート・PDF・AI を 1 つのアプリに</span>
+                    </div>
+                  </div>
+                  <div class="video-end-actions">
+                    <a class="video-end-cta" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">公式サイトを見る ↗</a>
+                    <button type="button" class="video-end-replay" data-video-replay>↺ もう一度再生</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="theater-now-playing">
+              <div class="theater-now-meta">
+                <span class="code-badge code-badge--brass" id="theater-active-code">VOL. I</span>
+                <span class="theater-duration-badge" id="theater-active-duration">0:22</span>
+                <span class="theater-pr-note">動画末尾に HisatorNotebook PR あり</span>
+              </div>
+              <h3 class="theater-active-title" id="theater-active-title">未解決の境界 — 24大難問と5つの壁 ダイジェスト</h3>
+              <p class="theater-active-desc" id="theater-active-desc">数学12問・物理学12問と共通する5つの壁を一望する紹介動画</p>
+
+              <div class="theater-stage-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="theater-open-article-btn" hidden>
+                  この問題の全文解説を開く →
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="theater-next-btn">
+                  次の動画へ →
+                </button>
+                <label class="theater-autoplay-toggle">
+                  <input type="checkbox" id="theater-autoplay-checkbox" />
+                  <span>終了後に次の動画を連続再生</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="theater-playlist-panel" aria-label="解説動画プレイリスト">
+            <div class="theater-playlist-head">
+              <span id="theater-playlist-count">全 32 本の解説動画</span>
+              <span class="theater-playlist-hint">クリックで再生</span>
+            </div>
+            <div class="theater-playlist-list" id="theater-playlist"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          Five Walls Taxonomy Map ("なぜ未解決なのか" の共通構造)
          ==================================================================== -->
     <section class="walls-section" id="walls-map" aria-labelledby="walls-heading">
       <div class="container">
-        <span class="section-kicker">02 · Anatomy of Difficulty</span>
+        <span class="section-kicker">03 · Anatomy of Difficulty</span>
         <h2 class="section-title" id="walls-heading">なぜ人類はこれらの問題を解けないのか —「5つの壁」の地図</h2>
         <p class="section-desc">
-          数学と物理学の未解決問題は、「どこで手が止まるのか」を解剖すると5つの共通構造に整理できる
+          数学と物理学の未解決問題は、「どこで手が止まるのか」を解剖すると5つの共通構造に整理できる（各壁の解説動画つき）
         </p>
 
         <div class="walls-grid" id="walls-grid"></div>
@@ -292,10 +409,10 @@
          ==================================================================== -->
     <section class="labs-section" id="interactive-labs" aria-labelledby="labs-heading">
       <div class="container">
-        <span class="section-kicker">03 · Hands-on Difficulty Labs</span>
+        <span class="section-kicker">04 · Hands-on Difficulty Labs</span>
         <h2 class="section-title" id="labs-heading">「難しさ」を体感する 2つのミニ実験室</h2>
         <p class="section-desc">
-          単純なルールが生む予測不能なカオス（数学）と、実験能力を何桁も突き放すエネルギースケールの壁（物理）を、実際に動かして確かめる
+          単純なルールが生む予測不能なカオス（数学）と、実験能力を何桁も突き放すエネルギースケールの壁（物理）を、動画と操作の両方で確かめる
         </p>
 
         <div class="labs-grid">
@@ -309,6 +426,9 @@
                   偶数なら ÷2、奇数なら ×3+1。この操作が初期値のわずかな違いでどれほど予測不能に暴れるかを可視化
                 </p>
               </div>
+              <button type="button" class="lab-video-btn" data-play-video="lab-collatz" title="コラッツ予想 軌道カオス比較の解説動画を見る">
+                ▶ 動画 (0:18)
+              </button>
             </div>
 
             <form class="collatz-controls" id="collatz-form">
@@ -365,6 +485,9 @@
                   スライダーを右へ動かし、最大の加速器 LHC と、量子重力・大統一理論が潜む「プランクスケール」の桁違いを体感
                 </p>
               </div>
+              <button type="button" class="lab-video-btn" data-play-video="lab-energy-scale" title="物理エネルギースケール 31桁の断絶の解説動画を見る">
+                ▶ 動画 (0:18)
+              </button>
             </div>
 
             <div class="scale-slider-wrap">
@@ -444,6 +567,7 @@
           </p>
           <div class="footer-links">
             <a href="#catalog">24大難問カタログ</a>
+            <a href="#video-theater">解説動画シアター (32)</a>
             <a href="#walls-map">5つの壁マップ</a>
             <a href="#interactive-labs">体験ラボ</a>
             <a
@@ -493,7 +617,7 @@
       <div class="footer-bottom">
         <span>&copy; 2026 The Unsolved Frontier · Hosted on GitHub Pages</span>
         <span>
-          ※ 本サイトには制作者関連アプリ
+          ※ 本サイトおよび各解説動画の末尾には制作者関連アプリ
           <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook</a>
           の広告（PR）を含む
         </span>
@@ -534,10 +658,68 @@
     </article>
   </div>
 
+  <!-- ======================================================================
+       Video Lightbox Modal (Quick-play any of the 32 videos)
+       ====================================================================== -->
+  <div
+    class="modal-overlay"
+    id="video-lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vlb-title"
+    hidden
+  >
+    <article class="vlb-sheet">
+      <header class="reader-topbar">
+        <div class="reader-topbar-left">
+          <span class="code-badge code-badge--brass" id="vlb-code">VOL. I</span>
+          <span class="theater-duration-badge" id="vlb-duration">0:20</span>
+        </div>
+        <div class="reader-topbar-actions">
+          <button type="button" class="icon-btn" id="vlb-open-article-btn" hidden>
+            全文解説を読む →
+          </button>
+          <button type="button" class="reader-close-btn" id="vlb-close-btn" aria-label="動画プレーヤーを閉じる">
+            &times;
+          </button>
+        </div>
+      </header>
+
+      <div class="vlb-body">
+        <div class="video-frame-shell" id="vlb-video-shell">
+          <video id="vlb-video" class="editorial-video" controls playsinline preload="metadata"></video>
+          <div class="video-end-overlay" id="vlb-end-overlay" hidden>
+            <div class="video-end-card">
+              <div class="video-end-brand">
+                <img class="video-end-icon" src="./assets/hisator-logo.webp" width="52" height="52" alt="HisatorNotebook アプリアイコン" decoding="async" />
+                <div class="video-end-copy">
+                  <span class="video-end-pill">PR · 広告</span>
+                  <strong class="video-end-title">HisatorNotebook</strong>
+                  <span class="video-end-desc">マインドマップ・ノート・PDF・AI を 1 つのアプリに</span>
+                </div>
+              </div>
+              <div class="video-end-actions">
+                <a class="video-end-cta" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">公式サイトを見る ↗</a>
+                <button type="button" class="video-end-replay" data-video-replay>↺ もう一度再生</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vlb-caption">
+          <h2 class="vlb-title" id="vlb-title"></h2>
+          <p class="vlb-subtitle" id="vlb-subtitle"></p>
+        </div>
+      </div>
+
+      <nav class="reader-footer-nav" id="vlb-footer-nav" aria-label="前後の動画へ移動"></nav>
+    </article>
+  </div>
+
   <!-- Scripts (no build required) -->
   <script src="./js/data-math.js"></script>
   <script src="./js/data-physics.js"></script>
   <script src="./js/diagrams.js"></script>
+  <script src="./js/videos.js"></script>
   <script src="./js/counter.js"></script>
   <script src="./js/app.js"></script>
 </body>

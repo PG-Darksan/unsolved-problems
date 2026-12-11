@@ -8,6 +8,7 @@
 
   var ALL_PROBLEMS = [].concat(window.MATH_PROBLEMS || [], window.PHYSICS_PROBLEMS || []);
   var WALLS = window.UNSOLVED_WALLS || {};
+  var VIDEOS = window.UNSOLVED_VIDEOS || null;
 
   var STORAGE_READ = 'unsolved_frontier_read_v1';
   var STORAGE_SAVED = 'unsolved_frontier_saved_v1';
@@ -20,8 +21,19 @@
     sort: 'default',
     readIds: loadIdSet(STORAGE_READ),
     savedIds: loadIdSet(STORAGE_SAVED),
-    activeProblemId: null
+    activeProblemId: null,
+    activeVideoId: null,
+    theaterCat: 'all',
+    theaterVideoId: 'overview-frontier'
   };
+
+  function pauseAllVideos(exceptEl) {
+    document.querySelectorAll('video').forEach(function (v) {
+      if (v !== exceptEl && !v.paused) {
+        try { v.pause(); } catch (e) {}
+      }
+    });
+  }
 
   /* ------------------------------------------------------------------------
      Utilities
@@ -211,6 +223,24 @@
         var firstHard = p.hardPoints && p.hardPoints[0] ? p.hardPoints[0].title : '';
         var cardYear = (p.yearDisplay || '').split('（')[0];
         var cardFormula = p.cardFormulaLatex || p.formulaLatex;
+        var vid = VIDEOS ? VIDEOS.getByProblemId(p.id) : null;
+
+        var thumbHtml = vid
+          ? '<button type="button" class="card-video-thumb" data-play-video="' +
+            escapeHtml(vid.id) +
+            '" aria-label="' +
+            escapeHtml(p.title + ' の解説動画を再生する') +
+            '">' +
+            '<img class="card-video-poster" src="' +
+            escapeHtml(vid.poster) +
+            '" width="640" height="360" alt="' +
+            escapeHtml(p.title + ' 解説動画サムネイル') +
+            '" loading="lazy" decoding="async" />' +
+            '<span class="card-video-pill"><span aria-hidden="true">▶</span> 解説動画 ' +
+            escapeHtml(vid.duration) +
+            '</span>' +
+            '</button>'
+          : '';
 
         return (
           '<article class="problem-card" data-problem-id="' +
@@ -220,6 +250,7 @@
           '" tabindex="0" role="button" aria-label="' +
           escapeHtml(p.title + ' の詳細解説を開く') +
           '">' +
+          thumbHtml +
           '<div class="card-top-meta">' +
           '<div class="card-badges">' +
           '<span class="code-badge code-badge--' +
@@ -300,9 +331,27 @@
             (Array.isArray(p.wallSecondary) && p.wallSecondary.indexOf(key) !== -1)
           );
         }).length;
+        var wallVid = VIDEOS ? VIDEOS.getByWallKey(key) : null;
+        var wallThumb = wallVid
+          ? '<button type="button" class="wall-video-thumb" data-play-video="' +
+            escapeHtml(wallVid.id) +
+            '" aria-label="' +
+            escapeHtml(w.label + ' の解説動画を再生する') +
+            '">' +
+            '<img src="' +
+            escapeHtml(wallVid.poster) +
+            '" width="640" height="360" alt="' +
+            escapeHtml(w.label + ' 解説動画サムネイル') +
+            '" loading="lazy" decoding="async" />' +
+            '<span class="card-video-pill"><span aria-hidden="true">▶</span> ' +
+            escapeHtml(wallVid.duration) +
+            '</span>' +
+            '</button>'
+          : '';
 
         return (
           '<article class="wall-card">' +
+          wallThumb +
           '<span class="wall-card-num">' +
           numerals[idx] +
           '</span>' +
@@ -315,11 +364,13 @@
           '<p class="wall-card-desc">' +
           escapeHtml(w.description) +
           '</p>' +
+          '<div class="wall-card-actions">' +
           '<button type="button" class="wall-card-filter-btn" data-jump-wall="' +
           escapeHtml(key) +
           '">該当する ' +
           count +
           ' 問を見る →</button>' +
+          '</div>' +
           '</article>'
         );
       })
@@ -447,6 +498,30 @@
       })
       .join('');
 
+    pauseAllVideos();
+
+    var probVid = VIDEOS ? VIDEOS.getByProblemId(p.id) : null;
+    var readerVideoHtml = probVid
+      ? '<section class="reader-video-block" aria-label="' +
+        escapeHtml(p.title + ' の解説動画') +
+        '">' +
+        '<div class="reader-video-head">' +
+        '<span class="reader-video-label">▶ 解説動画（' +
+        escapeHtml(probVid.duration) +
+        '）</span>' +
+        '<span class="reader-video-pr-note">動画末尾に HisatorNotebook PR あり</span>' +
+        '</div>' +
+        '<div class="video-frame-shell" id="reader-video-shell">' +
+        '<video class="editorial-video" controls playsinline preload="metadata" poster="' +
+        escapeHtml(probVid.poster) +
+        '" src="' +
+        escapeHtml(probVid.src) +
+        '"></video>' +
+        VIDEOS.renderEndAdOverlayHtml() +
+        '</div>' +
+        '</section>'
+      : '';
+
     readerBodyEl.setAttribute('data-field', p.field);
     readerBodyEl.innerHTML =
       '<h2 class="reader-title" id="reader-title">' +
@@ -476,6 +551,7 @@
       escapeHtml(p.formulaCaption) +
       '</p>' +
       '</div>' +
+      readerVideoHtml +
       '<section class="reader-block">' +
       '<h3 class="reader-block-title"><span class="reader-block-num">I.</span>問題の本質 — 何を問うているのか</h3>' +
       '<div class="reader-prose">' +
@@ -522,6 +598,18 @@
         : '');
 
     renderLatexInto(readerBodyEl);
+    if (VIDEOS) {
+      var readerVidShell = document.getElementById('reader-video-shell');
+      if (readerVidShell) {
+        VIDEOS.wireVideoContainer(readerVidShell);
+        var rv = readerVidShell.querySelector('video');
+        if (rv) {
+          rv.addEventListener('play', function () {
+            pauseAllVideos(rv);
+          });
+        }
+      }
+    }
     readerBodyEl.scrollTop = 0;
 
     // Prev / Next navigation across ALL_PROBLEMS
@@ -553,6 +641,7 @@
 
   function closeProblemModal() {
     if (!modalEl || modalEl.hidden) return;
+    pauseAllVideos();
     modalEl.classList.remove('is-open');
     document.body.classList.remove('modal-open');
     state.activeProblemId = null;
@@ -969,6 +1058,12 @@
     var grid = document.getElementById('problems-grid');
     if (grid) {
       grid.addEventListener('click', function (e) {
+        var playBtn = e.target.closest('[data-play-video]');
+        if (playBtn) {
+          e.stopPropagation();
+          openVideoLightbox(playBtn.getAttribute('data-play-video'));
+          return;
+        }
         var bookmarkBtn = e.target.closest('[data-bookmark-id]');
         if (bookmarkBtn) {
           e.stopPropagation();
@@ -991,6 +1086,16 @@
         }
       });
     }
+
+    // Global delegated [data-play-video] trigger (Hero, Walls, Labs, etc.)
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-play-video]');
+      if (!btn) return;
+      if (btn.closest('#problems-grid')) return; // handled above
+      e.preventDefault();
+      e.stopPropagation();
+      openVideoLightbox(btn.getAttribute('data-play-video'));
+    });
 
     // Modal controls
     var closeBtn = document.getElementById('reader-close-btn');
@@ -1041,8 +1146,53 @@
       });
     }
 
-    // Keyboard shortcuts for modal
+    // Video Lightbox controls
+    var vlbModal = document.getElementById('video-lightbox-modal');
+    var vlbClose = document.getElementById('vlb-close-btn');
+    var vlbOpenArt = document.getElementById('vlb-open-article-btn');
+    var vlbNav = document.getElementById('vlb-footer-nav');
+
+    if (vlbClose) vlbClose.addEventListener('click', closeVideoLightbox);
+    if (vlbModal) {
+      vlbModal.addEventListener('click', function (e) {
+        if (e.target === vlbModal) closeVideoLightbox();
+      });
+    }
+    if (vlbOpenArt) {
+      vlbOpenArt.addEventListener('click', function () {
+        var pid = vlbOpenArt.getAttribute('data-problem-id');
+        closeVideoLightbox();
+        if (pid) openProblemModal(pid);
+      });
+    }
+    if (vlbNav) {
+      vlbNav.addEventListener('click', function (e) {
+        var navBtn = e.target.closest('[data-vlb-nav]');
+        if (navBtn) {
+          openVideoLightbox(navBtn.getAttribute('data-vlb-nav'));
+        }
+      });
+    }
+
+    // Keyboard shortcuts for modals
     document.addEventListener('keydown', function (e) {
+      if (state.activeVideoId) {
+        if (e.key === 'Escape') {
+          closeVideoLightbox();
+        } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && VIDEOS) {
+          var allV = VIDEOS.getAll();
+          var cur = VIDEOS.getById(state.activeVideoId);
+          var idxV = allV.indexOf(cur);
+          if (idxV !== -1) {
+            var nextV =
+              e.key === 'ArrowRight'
+                ? allV[(idxV + 1) % allV.length]
+                : allV[(idxV - 1 + allV.length) % allV.length];
+            openVideoLightbox(nextV.id);
+          }
+        }
+        return;
+      }
       if (!state.activeProblemId) return;
       if (e.key === 'Escape') {
         closeProblemModal();
@@ -1097,6 +1247,300 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Video Archive Theater (32 Videos Playlist + Featured Stage)
+     ------------------------------------------------------------------------ */
+  function getFilteredTheaterVideos() {
+    if (!VIDEOS) return [];
+    var all = VIDEOS.getAll();
+    if (state.theaterCat === 'all') return all;
+    if (state.theaterCat === 'special') {
+      return all.filter(function (v) {
+        return v.category === 'overview' || v.category === 'lab';
+      });
+    }
+    return all.filter(function (v) {
+      return v.category === state.theaterCat;
+    });
+  }
+
+  function loadTheaterVideo(videoId, shouldPlay) {
+    if (!VIDEOS) return;
+    var v = VIDEOS.getById(videoId) || VIDEOS.getAll()[0];
+    if (!v) return;
+    state.theaterVideoId = v.id;
+
+    var videoEl = document.getElementById('theater-video');
+    var overlayEl = document.getElementById('theater-end-overlay');
+    var codeEl = document.getElementById('theater-active-code');
+    var durEl = document.getElementById('theater-active-duration');
+    var titleEl = document.getElementById('theater-active-title');
+    var descEl = document.getElementById('theater-active-desc');
+    var openArtBtn = document.getElementById('theater-open-article-btn');
+
+    if (overlayEl) overlayEl.hidden = true;
+    if (videoEl) {
+      pauseAllVideos(videoEl);
+      videoEl.poster = v.poster;
+      videoEl.src = v.src;
+      videoEl.load();
+      if (shouldPlay) {
+        videoEl.play().catch(function () {});
+      }
+    }
+    if (codeEl) {
+      codeEl.textContent = v.code + ' · ' + v.categoryLabel;
+      codeEl.className = 'code-badge code-badge--' + (v.accent === 'math' ? 'math' : v.accent === 'physics' ? 'physics' : 'brass');
+    }
+    if (durEl) durEl.textContent = v.duration;
+    if (titleEl) titleEl.textContent = v.title;
+    if (descEl) descEl.textContent = v.subtitle;
+    if (openArtBtn) {
+      if (v.problemId) {
+        openArtBtn.hidden = false;
+        openArtBtn.setAttribute('data-problem-id', v.problemId);
+      } else {
+        openArtBtn.hidden = true;
+        openArtBtn.removeAttribute('data-problem-id');
+      }
+    }
+
+    renderTheaterPlaylist();
+  }
+
+  function renderTheaterPlaylist() {
+    var listEl = document.getElementById('theater-playlist');
+    var countEl = document.getElementById('theater-playlist-count');
+    if (!listEl || !VIDEOS) return;
+
+    var items = getFilteredTheaterVideos();
+    if (countEl) {
+      countEl.textContent =
+        state.theaterCat === 'all'
+          ? '全 ' + items.length + ' 本の解説動画'
+          : '表示中 ' + items.length + ' 本（全 ' + VIDEOS.getAll().length + ' 本）';
+    }
+
+    listEl.innerHTML = items
+      .map(function (v) {
+        var active = v.id === state.theaterVideoId;
+        var badgeCls = v.accent === 'math' ? 'math' : v.accent === 'physics' ? 'physics' : 'brass';
+        return (
+          '<button type="button" class="playlist-item' +
+          (active ? ' is-active' : '') +
+          '" data-theater-id="' +
+          escapeHtml(v.id) +
+          '">' +
+          '<span class="playlist-thumb-wrap">' +
+          '<img class="playlist-thumb" src="' +
+          escapeHtml(v.poster) +
+          '" width="128" height="72" alt="" loading="lazy" decoding="async" />' +
+          '<span class="playlist-dur">' +
+          escapeHtml(v.duration) +
+          '</span>' +
+          '</span>' +
+          '<span class="playlist-meta">' +
+          '<span class="code-badge code-badge--' +
+          badgeCls +
+          '">' +
+          escapeHtml(v.code) +
+          '</span>' +
+          '<span class="playlist-title">' +
+          escapeHtml(v.title) +
+          '</span>' +
+          '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  function initVideoTheater() {
+    if (!VIDEOS) return;
+    var tabs = document.getElementById('theater-tabs');
+    var playlist = document.getElementById('theater-playlist');
+    var nextBtn = document.getElementById('theater-next-btn');
+    var openArtBtn = document.getElementById('theater-open-article-btn');
+    var shell = document.getElementById('theater-video-shell');
+    var videoEl = document.getElementById('theater-video');
+    var autoCb = document.getElementById('theater-autoplay-checkbox');
+
+    if (tabs) {
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        state.theaterCat = btn.getAttribute('data-vcat') || 'all';
+        tabs.querySelectorAll('.tab-btn').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderTheaterPlaylist();
+      });
+    }
+
+    if (playlist) {
+      playlist.addEventListener('click', function (e) {
+        var item = e.target.closest('[data-theater-id]');
+        if (!item) return;
+        loadTheaterVideo(item.getAttribute('data-theater-id'), true);
+      });
+    }
+
+    function playNextInTheater() {
+      var items = getFilteredTheaterVideos();
+      if (!items.length) return;
+      var idx = -1;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === state.theaterVideoId) {
+          idx = i;
+          break;
+        }
+      }
+      var nextItem = items[(idx + 1) % items.length];
+      if (nextItem) loadTheaterVideo(nextItem.id, true);
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', playNextInTheater);
+    }
+
+    if (openArtBtn) {
+      openArtBtn.addEventListener('click', function () {
+        var pid = openArtBtn.getAttribute('data-problem-id');
+        if (pid) {
+          pauseAllVideos();
+          openProblemModal(pid);
+        }
+      });
+    }
+
+    if (videoEl) {
+      videoEl.addEventListener('play', function () {
+        pauseAllVideos(videoEl);
+      });
+    }
+
+    if (shell) {
+      VIDEOS.wireVideoContainer(shell, {
+        onEnded: function () {
+          if (autoCb && autoCb.checked) {
+            playNextInTheater();
+            return true;
+          }
+          return false;
+        }
+      });
+    }
+
+    renderTheaterPlaylist();
+  }
+
+  /* ------------------------------------------------------------------------
+     Video Lightbox Modal
+     ------------------------------------------------------------------------ */
+  var vlbLastFocus = null;
+
+  function openVideoLightbox(videoId) {
+    if (!VIDEOS) return;
+    var v = VIDEOS.getById(videoId);
+    var modal = document.getElementById('video-lightbox-modal');
+    var videoEl = document.getElementById('vlb-video');
+    var overlayEl = document.getElementById('vlb-end-overlay');
+    var codeEl = document.getElementById('vlb-code');
+    var durEl = document.getElementById('vlb-duration');
+    var titleEl = document.getElementById('vlb-title');
+    var subEl = document.getElementById('vlb-subtitle');
+    var openArtBtn = document.getElementById('vlb-open-article-btn');
+    var navEl = document.getElementById('vlb-footer-nav');
+    if (!v || !modal || !videoEl) return;
+
+    if (!state.activeVideoId) {
+      vlbLastFocus = document.activeElement;
+    }
+    state.activeVideoId = v.id;
+    pauseAllVideos(videoEl);
+
+    if (overlayEl) overlayEl.hidden = true;
+    videoEl.poster = v.poster;
+    videoEl.src = v.src;
+    videoEl.load();
+
+    if (codeEl) {
+      codeEl.textContent = v.code + ' · ' + v.categoryLabel;
+      codeEl.className = 'code-badge code-badge--' + (v.accent === 'math' ? 'math' : v.accent === 'physics' ? 'physics' : 'brass');
+    }
+    if (durEl) durEl.textContent = v.duration;
+    if (titleEl) titleEl.textContent = v.title;
+    if (subEl) subEl.textContent = v.subtitle;
+
+    if (openArtBtn) {
+      if (v.problemId) {
+        openArtBtn.hidden = false;
+        openArtBtn.setAttribute('data-problem-id', v.problemId);
+      } else {
+        openArtBtn.hidden = true;
+      }
+    }
+
+    if (navEl) {
+      var allV = VIDEOS.getAll();
+      var idx = allV.indexOf(v);
+      var prev = allV[(idx - 1 + allV.length) % allV.length];
+      var next = allV[(idx + 1) % allV.length];
+      navEl.innerHTML =
+        '<button type="button" class="reader-nav-btn" data-vlb-nav="' +
+        escapeHtml(prev.id) +
+        '"><span>← ' +
+        escapeHtml(prev.code + ' ' + prev.title) +
+        '</span></button>' +
+        '<button type="button" class="reader-nav-btn" data-vlb-nav="' +
+        escapeHtml(next.id) +
+        '"><span>' +
+        escapeHtml(next.code + ' ' + next.title) +
+        ' →</span></button>';
+    }
+
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(function () {
+      modal.classList.add('is-open');
+      videoEl.play().catch(function () {});
+    });
+  }
+
+  function closeVideoLightbox() {
+    var modal = document.getElementById('video-lightbox-modal');
+    var videoEl = document.getElementById('vlb-video');
+    if (!modal || modal.hidden) return;
+    if (videoEl) {
+      try { videoEl.pause(); } catch (e) {}
+    }
+    modal.classList.remove('is-open');
+    if (!state.activeProblemId) {
+      document.body.classList.remove('modal-open');
+    }
+    state.activeVideoId = null;
+
+    setTimeout(function () {
+      if (!state.activeVideoId) {
+        modal.hidden = true;
+      }
+    }, 180);
+
+    if (vlbLastFocus && typeof vlbLastFocus.focus === 'function') {
+      vlbLastFocus.focus();
+    }
+  }
+
+  function initVideoLightbox() {
+    if (!VIDEOS) return;
+    var shell = document.getElementById('vlb-video-shell');
+    if (shell) {
+      VIDEOS.wireVideoContainer(shell);
+    }
+  }
+
   function handleInitialHash() {
     var hash = window.location.hash || '';
     if (hash.indexOf('#problem=') === 0) {
@@ -1112,6 +1556,8 @@
     updateCountsUI();
     renderWallsMap();
     renderCatalog();
+    initVideoTheater();
+    initVideoLightbox();
     renderCollatz(27);
     updateEnergyScale(13);
     bindEvents();
