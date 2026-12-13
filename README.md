@@ -2,7 +2,7 @@
 
 現代数学と物理学に残された **24の重要未解決問題** と、それぞれの問題について **「いったいどこが本質的に難しいのか」** を図解・数式・ミニ実験室付きで深く解説する静的Webアーカイブです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/unsolved-problems/
+- **公開URL（GitHub Pages）**: https://unsolved-problems.hisator-notebook.com/
 - **構成**: ビルド不要・純粋 HTML / Vanilla CSS / Vanilla JavaScript + KaTeX
 
 ## 主な機能
